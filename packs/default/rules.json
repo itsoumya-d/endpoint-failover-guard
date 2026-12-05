@@ -1,0 +1,18 @@
+{
+  "country": "default",
+  "name": "Baseline Infrastructure",
+  "rules_as_of": "2026-12-05",
+  "rules": [
+    {
+      "id": "INFRA-FAILOVER-QUORUM",
+      "decides": "At least two healthy TLS endpoints within 400ms latency budget",
+      "values": {
+        "min_healthy_endpoints": 2,
+        "max_endpoint_latency_ms": 400.0,
+        "require_tls": true
+      },
+      "source_url": "https://www.pdpc.gov.sg/data-protection-obligations",
+      "checked_on": "2026-12-05"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "country": "sg",
+  "name": "Singapore",
+  "rules_as_of": "2026-12-05",
+  "rules": [
+    {
+      "id": "SG-PDPC-DPO-POLICY",
+      "decides": "Organisation designates a Data Protection Officer and provides a public personal-data policy notice",
+      "values": {
+        "require_designated_dpo": true,
+        "require_privacy_policy_link": true
+      },
+      "source_url": "https://www.pdpc.gov.sg/data-protection-obligations",
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "SG-PDPC-BREACH-NOTIFY-72H",
+      "decides": "Notifiable data breaches are reported to PDPC within 3 calendar days (72 hours)",
+      "values": {
+        "max_breach_notify_hours": 72
+      },
+      "source_url": "https://www.pdpc.gov.sg/organisations/e-services/report-your-organisations-data-breach",
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "SG-INFRA-FAILOVER-QUORUM",
+      "decides": "Protection obligation requires redundant healthy TLS endpoints within latency SLA",
+      "values": {
+        "min_healthy_endpoints": 2,
+        "max_endpoint_latency_ms": 400.0,
+        "require_tls": true
+      },
+      "source_url": "https://www.pdpc.gov.sg/data-protection-obligations",
+      "checked_on": "2026-12-05"
+    }
+  ]
+}

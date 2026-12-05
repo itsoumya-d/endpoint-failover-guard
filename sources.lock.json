@@ -1,0 +1,15 @@
+{
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "country": "sg",
+      "id": "pdpc-data-protection-obligations",
+      "source_url": "https://www.pdpc.gov.sg/data-protection-obligations"
+    },
+    {
+      "country": "sg",
+      "id": "pdpc-breach-notification",
+      "source_url": "https://www.pdpc.gov.sg/organisations/e-services/report-your-organisations-data-breach"
+    }
+  ]
+}
