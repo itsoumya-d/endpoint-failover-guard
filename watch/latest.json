@@ -1,0 +1,14 @@
+{
+  "pdpc-data-protection-obligations": {
+    "url": "https://www.pdpc.gov.sg/data-protection-obligations",
+    "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "checked_on": "2026-12-05",
+    "preview": []
+  },
+  "pdpc-breach-notification": {
+    "url": "https://www.pdpc.gov.sg/organisations/e-services/report-your-organisations-data-breach",
+    "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "checked_on": "2026-12-05",
+    "preview": []
+  }
+}
