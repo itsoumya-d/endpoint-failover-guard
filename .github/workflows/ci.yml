@@ -14,7 +14,13 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: "1.22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
       - name: Vet and test Go core
         run: |
           go vet ./...
           go test -v -race ./...
+      - name: Run watch tests
+        run: |
+          python3 -m unittest discover -s tests -p "test_*.py" -v
