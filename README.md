@@ -1,0 +1,1 @@
+# endpoint-failover-guard
