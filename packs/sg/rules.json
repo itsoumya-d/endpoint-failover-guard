@@ -1,7 +1,7 @@
 {
   "country": "sg",
   "name": "Singapore",
-  "rules_as_of": "2026-12-05",
+  "rules_as_of": "2026-12-08",
   "rules": [
     {
       "id": "SG-PDPC-DPO-POLICY",
@@ -11,16 +11,42 @@
         "require_privacy_policy_link": true
       },
       "source_url": "https://www.pdpc.gov.sg/data-protection-obligations",
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-08"
     },
     {
       "id": "SG-PDPC-BREACH-NOTIFY-72H",
-      "decides": "Notifiable data breaches are reported to PDPC within 3 calendar days (72 hours)",
+      "decides": "Notifiable data breaches (>= 500 individuals or significant harm) must be reported to PDPC within 3 calendar days (72 hours)",
       "values": {
-        "max_breach_notify_hours": 72
+        "max_breach_notify_hours": 72,
+        "significant_scale_threshold": 500,
+        "significant_harm_trigger": true
       },
       "source_url": "https://www.pdpc.gov.sg/organisations/e-services/report-your-organisations-data-breach",
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "SG-PDPC-RETENTION-LIMIT",
+      "decides": "Organisations must cease retaining personal data when no longer necessary for business or legal purposes",
+      "values": {
+        "enforce_retention_expiry": true
+      },
+      "source_url": "https://www.pdpc.gov.sg/data-protection-obligations",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "SG-PDPC-TRANSFER-LIMIT",
+      "decides": "Personal data transferred outside Singapore must have comparable protection via legally enforceable safeguards or prescribed certifications",
+      "values": {
+        "allowed_transfer_mechanisms": [
+          "comparable_protection_contract",
+          "bcr",
+          "apec_cbpr",
+          "apec_prp",
+          "prescribed_law_exemption"
+        ]
+      },
+      "source_url": "https://www.pdpc.gov.sg/data-protection-obligations",
+      "checked_on": "2026-12-08"
     },
     {
       "id": "SG-INFRA-FAILOVER-QUORUM",
@@ -31,7 +57,7 @@
         "require_tls": true
       },
       "source_url": "https://www.pdpc.gov.sg/data-protection-obligations",
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-08"
     }
   ]
 }

@@ -19,20 +19,26 @@ type EndpointProbe struct {
 }
 
 type ControlInput struct {
-	StreamID             string          `json:"stream_id"`
-	Epoch                int64           `json:"epoch"`
-	HasDesignatedDPO     bool            `json:"has_designated_dpo"`
-	HasPrivacyPolicyLink bool            `json:"has_privacy_policy_link"`
-	BreachNotifyHours    int             `json:"breach_notify_hours"`
-	Endpoints            []EndpointProbe `json:"endpoints"`
+	StreamID                     string          `json:"stream_id"`
+	Epoch                        int64           `json:"epoch"`
+	HasDesignatedDPO             bool            `json:"has_designated_dpo"`
+	HasPrivacyPolicyLink         bool            `json:"has_privacy_policy_link"`
+	BreachNotifyHours            int             `json:"breach_notify_hours"`
+	BreachAffectedIndividuals    int             `json:"breach_affected_individuals"`
+	BreachSignificantHarm        bool            `json:"breach_significant_harm"`
+	PDPCNotified                 bool            `json:"pdpc_notified"`
+	PersonalDataRetentionExpired bool            `json:"personal_data_retention_expired"`
+	CrossBorderDisclosure        bool            `json:"cross_border_disclosure"`
+	TransferMechanism            string          `json:"transfer_mechanism"`
+	Endpoints                    []EndpointProbe `json:"endpoints"`
 }
 
 type RuleSpec struct {
-	ID        string             `json:"id"`
-	Decides   string             `json:"decides"`
-	Values    map[string]any     `json:"values"`
-	SourceURL string             `json:"source_url"`
-	CheckedOn string             `json:"checked_on"`
+	ID        string         `json:"id"`
+	Decides   string         `json:"decides"`
+	Values    map[string]any `json:"values"`
+	SourceURL string         `json:"source_url"`
+	CheckedOn string         `json:"checked_on"`
 }
 
 type CountryPack struct {
@@ -75,10 +81,10 @@ type EvalCase struct {
 }
 
 type BenchmarkResult struct {
-	TotalCases        int     `json:"total_cases"`
-	BaselineMatches   int     `json:"baseline_matches"`
-	GuardedMatches    int     `json:"guarded_matches"`
-	Throughput1000Ms  float64 `json:"throughput_1000_ms"`
+	TotalCases       int     `json:"total_cases"`
+	BaselineMatches  int     `json:"baseline_matches"`
+	GuardedMatches   int     `json:"guarded_matches"`
+	Throughput1000Ms float64 `json:"throughput_1000_ms"`
 }
 
 func LoadPack(country, packDir string) (CountryPack, error) {
@@ -139,6 +145,20 @@ func EvaluateBatch(country, packDir string, inputs []ControlInput, ledgerPath st
 	return EvaluateWithPack(pack, inputs, ledgerPath)
 }
 
+func evalTransferRule(rule RuleSpec, item ControlInput) (bool, string, string) {
+	if !item.CrossBorderDisclosure {
+		return true, "", ""
+	}
+	mech := strings.ToLower(strings.TrimSpace(item.TransferMechanism))
+	rawAllowed, _ := rule.Values["allowed_transfer_mechanisms"].([]any)
+	for _, v := range rawAllowed {
+		if s, ok := v.(string); ok && strings.ToLower(strings.TrimSpace(s)) == mech && mech != "" {
+			return true, "", ""
+		}
+	}
+	return false, fmt.Sprintf("cross-border transfer lacks comparable-protection safeguard (got %q)", mech), "configure contract, BCR, or APEC CBPR/PRP transfer safeguard"
+}
+
 func EvaluateWithPack(pack CountryPack, inputs []ControlInput, ledgerPath string) (BatchReport, error) {
 	if len(pack.Rules) == 0 {
 		return BatchReport{}, errors.New("country pack must contain rules")
@@ -187,11 +207,33 @@ func EvaluateWithPack(pack CountryPack, inputs []ControlInput, ledgerPath string
 				if v, ok := rule.Values["max_breach_notify_hours"].(float64); ok {
 					maxH = int(v)
 				}
+				scaleThreshold := 500
+				if v, ok := rule.Values["significant_scale_threshold"].(float64); ok {
+					scaleThreshold = int(v)
+				}
+				harmTrigger := true
+				if v, ok := rule.Values["significant_harm_trigger"].(bool); ok {
+					harmTrigger = v
+				}
+				notifiable := (item.BreachAffectedIndividuals >= scaleThreshold) || (harmTrigger && item.BreachSignificantHarm)
 				if item.BreachNotifyHours > maxH || item.BreachNotifyHours < 0 {
 					passed = false
 					why = fmt.Sprintf("breach notify SLA %dh exceeds %dh", item.BreachNotifyHours, maxH)
 					next = "lower automated breach escalation SLA to <=72h"
+				} else if notifiable && !item.PDPCNotified {
+					passed = false
+					why = fmt.Sprintf("notifiable breach (affected=%d, significant_harm=%v) not notified to PDPC", item.BreachAffectedIndividuals, item.BreachSignificantHarm)
+					next = "notify PDPC within 3 calendar days for >=500 individuals or significant-harm breaches"
 				}
+			case strings.Contains(rule.ID, "RETENTION-LIMIT"):
+				enforce, _ := rule.Values["enforce_retention_expiry"].(bool)
+				if enforce && item.PersonalDataRetentionExpired {
+					passed = false
+					why = "personal data retained past business or legal necessity"
+					next = "purge or anonymise expired personal data records"
+				}
+			case strings.Contains(rule.ID, "TRANSFER-LIMIT"):
+				passed, why, next = evalTransferRule(rule, item)
 			case strings.Contains(rule.ID, "FAILOVER-QUORUM"):
 				maxLat := 400.0
 				minH := 2

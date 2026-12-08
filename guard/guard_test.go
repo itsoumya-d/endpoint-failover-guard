@@ -12,11 +12,11 @@ func TestNormalFailoverAndBenchmark12Of12(t *testing.T) {
 	ledgerPath := filepath.Join(t.TempDir(), "evidence.jsonl")
 
 	in := ControlInput{
-		StreamID:              "eth-beacon-sg",
-		Epoch:                 4201,
-		HasDesignatedDPO:      true,
-		HasPrivacyPolicyLink:  true,
-		BreachNotifyHours:     48,
+		StreamID:             "eth-beacon-sg",
+		Epoch:                4201,
+		HasDesignatedDPO:     true,
+		HasPrivacyPolicyLink: true,
+		BreachNotifyHours:    48,
 		Endpoints: []EndpointProbe{
 			{URL: "https://primary.rpc.internal", Healthy: true, LatencyMs: 520.0},
 			{URL: "https://backup-1.rpc.internal", Healthy: true, LatencyMs: 118.0},
@@ -153,5 +153,60 @@ func TestInvariantDeterminismAndControlCount(t *testing.T) {
 	}
 	if a.ControlsChecked != a.ControlsPassed+a.ControlsFailed {
 		t.Fatalf("conservation failed: %+v", a)
+	}
+}
+
+func TestSGPDPAObligationsWorkedCases(t *testing.T) {
+	packDir := filepath.Join("..", "packs")
+	casesPath := filepath.Join("..", "testdata", "sg_obligations_eval.json")
+	bench, err := RunBenchmark(packDir, casesPath)
+	if err != nil {
+		t.Fatalf("sg obligations benchmark error: %v", err)
+	}
+	if bench.TotalCases != 10 || bench.GuardedMatches != 10 {
+		t.Fatalf("expected 10/10 SG PDPA obligations matched, got %+v", bench)
+	}
+
+	pack, err := LoadPack("sg", packDir)
+	if err != nil {
+		t.Fatalf("load sg pack: %v", err)
+	}
+	if len(pack.Rules) < 5 {
+		t.Fatalf("expected >= 5 official SG rules in packs/sg/rules.json, got %d", len(pack.Rules))
+	}
+
+	// Official source: https://www.pdpc.gov.sg/organisations/e-services/report-your-organisations-data-breach
+	underScale := ControlInput{
+		StreamID: "sg-under-500", Epoch: 1, HasDesignatedDPO: true, HasPrivacyPolicyLink: true,
+		BreachNotifyHours: 48, BreachAffectedIndividuals: 499, BreachSignificantHarm: false, PDPCNotified: false,
+		Endpoints: []EndpointProbe{{URL: "https://a.internal", Healthy: true, LatencyMs: 50}, {URL: "https://b.internal", Healthy: true, LatencyMs: 60}},
+	}
+	if rep, err := EvaluateBatch("sg", packDir, []ControlInput{underScale}, ""); err != nil || !rep.AllPassed {
+		t.Fatalf("499 non-harm breach should pass without PDPC notification, got err=%v rep=%+v", err, rep)
+	}
+
+	atScale := underScale
+	atScale.Epoch = 2
+	atScale.BreachAffectedIndividuals = 700
+	if rep, err := EvaluateBatch("sg", packDir, []ControlInput{atScale}, ""); err != nil || rep.AllPassed {
+		t.Fatalf("700-individual unnotified breach must fail PDPC obligation, got err=%v rep=%+v", err, rep)
+	}
+
+	// Official source: https://www.pdpc.gov.sg/data-protection-obligations
+	badTransfer := underScale
+	badTransfer.Epoch = 3
+	badTransfer.BreachAffectedIndividuals = 0
+	badTransfer.CrossBorderDisclosure = true
+	badTransfer.TransferMechanism = "unverified"
+	if rep, err := EvaluateBatch("sg", packDir, []ControlInput{badTransfer}, ""); err != nil || rep.AllPassed {
+		t.Fatalf("cross-border transfer without comparable protection safeguard must fail, got err=%v rep=%+v", err, rep)
+	}
+
+	expired := underScale
+	expired.Epoch = 4
+	expired.BreachAffectedIndividuals = 0
+	expired.PersonalDataRetentionExpired = true
+	if rep, err := EvaluateBatch("sg", packDir, []ControlInput{expired}, ""); err != nil || rep.AllPassed {
+		t.Fatalf("expired personal data retention must fail PDPA Retention Limitation, got err=%v rep=%+v", err, rep)
 	}
 }
