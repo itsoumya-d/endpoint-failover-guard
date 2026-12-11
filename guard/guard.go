@@ -22,11 +22,14 @@ type ControlInput struct {
 	StreamID                     string          `json:"stream_id"`
 	Epoch                        int64           `json:"epoch"`
 	HasDesignatedDPO             bool            `json:"has_designated_dpo"`
+	AutomatedProcessingStaff     int             `json:"automated_processing_staff"`
+	RequiresDPIA                 bool            `json:"requires_dpia"`
 	HasPrivacyPolicyLink         bool            `json:"has_privacy_policy_link"`
 	BreachNotifyHours            int             `json:"breach_notify_hours"`
 	BreachAffectedIndividuals    int             `json:"breach_affected_individuals"`
 	BreachSignificantHarm        bool            `json:"breach_significant_harm"`
 	PDPCNotified                 bool            `json:"pdpc_notified"`
+	SupervisoryNotified          bool            `json:"supervisory_notified"`
 	PersonalDataRetentionExpired bool            `json:"personal_data_retention_expired"`
 	CrossBorderDisclosure        bool            `json:"cross_border_disclosure"`
 	TransferMechanism            string          `json:"transfer_mechanism"`
@@ -145,6 +148,32 @@ func EvaluateBatch(country, packDir string, inputs []ControlInput, ledgerPath st
 	return EvaluateWithPack(pack, inputs, ledgerPath)
 }
 
+func evalDPOPolicy(rule RuleSpec, item ControlInput) (bool, string, string) {
+	reqLink := true
+	if v, ok := rule.Values["require_privacy_policy_link"].(bool); ok {
+		reqLink = v
+	}
+	if reqLink && !item.HasPrivacyPolicyLink {
+		return false, "missing designated DPO or privacy policy disclosure", "register DPO contact and enable privacy policy link"
+	}
+	requireDPO := true
+	if v, ok := rule.Values["require_designated_dpo"].(bool); ok {
+		requireDPO = v
+	}
+	if !requireDPO {
+		if thresh, ok := rule.Values["dpo_staff_threshold"].(float64); ok && item.AutomatedProcessingStaff >= int(thresh) {
+			requireDPO = true
+		}
+		if dpiaReq, ok := rule.Values["always_require_for_dpia"].(bool); ok && dpiaReq && item.RequiresDPIA {
+			requireDPO = true
+		}
+	}
+	if requireDPO && !item.HasDesignatedDPO {
+		return false, "missing designated DPO for applicable statutory threshold", "register DPO contact and enable privacy policy link"
+	}
+	return true, "", ""
+}
+
 func evalTransferRule(rule RuleSpec, item ControlInput) (bool, string, string) {
 	if !item.CrossBorderDisclosure {
 		return true, "", ""
@@ -156,7 +185,7 @@ func evalTransferRule(rule RuleSpec, item ControlInput) (bool, string, string) {
 			return true, "", ""
 		}
 	}
-	return false, fmt.Sprintf("cross-border transfer lacks comparable-protection safeguard (got %q)", mech), "configure contract, BCR, or APEC CBPR/PRP transfer safeguard"
+	return false, fmt.Sprintf("cross-border transfer lacks country-approved safeguard (got %q)", mech), "configure an allowed safeguard mechanism for the selected country pack"
 }
 
 func EvaluateWithPack(pack CountryPack, inputs []ControlInput, ledgerPath string) (BatchReport, error) {
@@ -197,11 +226,7 @@ func EvaluateWithPack(pack CountryPack, inputs []ControlInput, ledgerPath string
 			next := ""
 			switch {
 			case strings.Contains(rule.ID, "DPO-POLICY"):
-				if !item.HasDesignatedDPO || !item.HasPrivacyPolicyLink {
-					passed = false
-					why = "missing designated DPO or privacy policy disclosure"
-					next = "register DPO contact and enable privacy policy link"
-				}
+				passed, why, next = evalDPOPolicy(rule, item)
 			case strings.Contains(rule.ID, "BREACH-NOTIFY"):
 				maxH := 72
 				if v, ok := rule.Values["max_breach_notify_hours"].(float64); ok {
@@ -216,14 +241,15 @@ func EvaluateWithPack(pack CountryPack, inputs []ControlInput, ledgerPath string
 					harmTrigger = v
 				}
 				notifiable := (item.BreachAffectedIndividuals >= scaleThreshold) || (harmTrigger && item.BreachSignificantHarm)
+				authorityNotified := item.SupervisoryNotified || item.PDPCNotified
 				if item.BreachNotifyHours > maxH || item.BreachNotifyHours < 0 {
 					passed = false
 					why = fmt.Sprintf("breach notify SLA %dh exceeds %dh", item.BreachNotifyHours, maxH)
 					next = "lower automated breach escalation SLA to <=72h"
-				} else if notifiable && !item.PDPCNotified {
+				} else if notifiable && !authorityNotified {
 					passed = false
-					why = fmt.Sprintf("notifiable breach (affected=%d, significant_harm=%v) not notified to PDPC", item.BreachAffectedIndividuals, item.BreachSignificantHarm)
-					next = "notify PDPC within 3 calendar days for >=500 individuals or significant-harm breaches"
+					why = fmt.Sprintf("notifiable breach (affected=%d, significant_harm=%v) not notified to supervisory authority", item.BreachAffectedIndividuals, item.BreachSignificantHarm)
+					next = "notify supervisory authority within SLA when notifiable threshold is met"
 				}
 			case strings.Contains(rule.ID, "RETENTION-LIMIT"):
 				enforce, _ := rule.Values["enforce_retention_expiry"].(bool)

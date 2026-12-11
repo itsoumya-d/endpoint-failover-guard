@@ -1,0 +1,65 @@
+{
+  "country": "de",
+  "name": "Germany",
+  "rules_as_of": "2026-12-11",
+  "rules": [
+    {
+      "id": "DE-BDSG-38-DPO-POLICY",
+      "decides": "German BDSG § 38(1) requires designating a DPO when >= 20 persons are constantly engaged in automated processing of personal data or when processing is subject to an Art. 35 GDPR DPIA, alongside public privacy policy notice",
+      "values": {
+        "require_designated_dpo": false,
+        "dpo_staff_threshold": 20,
+        "always_require_for_dpia": true,
+        "require_privacy_policy_link": true
+      },
+      "source_url": "https://www.gesetze-im-internet.de/bdsg_2018/__38.html",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "id": "DE-BDSG-65-BREACH-NOTIFY-72H",
+      "decides": "German BDSG § 65(1) requires notifying the supervisory authority (Bundesbeauftragte) of personal-data breaches without undue delay and within 72 hours whenever risk to individuals cannot be ruled out",
+      "values": {
+        "max_breach_notify_hours": 72,
+        "significant_scale_threshold": 1,
+        "significant_harm_trigger": true
+      },
+      "source_url": "https://www.gesetze-im-internet.de/bdsg_2018/__65.html",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "id": "DE-BDSG-75-RETENTION-LIMIT",
+      "decides": "German BDSG § 75(2) and (4) mandate immediate erasure when personal data is no longer needed or unlawfully processed, backed by defined deletion review intervals",
+      "values": {
+        "enforce_retention_expiry": true
+      },
+      "source_url": "https://www.gesetze-im-internet.de/bdsg_2018/__75.html",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "id": "DE-BDSG-78-79-TRANSFER-LIMIT",
+      "decides": "Cross-border third-country transfers under BDSG §§ 78-79 require an EU adequacy decision, legally binding safeguard instrument, or documented controller safeguard assessment",
+      "values": {
+        "allowed_transfer_mechanisms": [
+          "adequacy_decision",
+          "binding_instrument_safeguard",
+          "documented_controller_assessment",
+          "scc",
+          "bcr"
+        ]
+      },
+      "source_url": "https://www.gesetze-im-internet.de/bdsg_2018/__79.html",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "id": "DE-BDSG-64-FAILOVER-QUORUM",
+      "decides": "German BDSG § 64(1)-(2) requires encryption (TLS) and durable availability, resilience, and rapid recovery via redundant healthy endpoints within latency SLA",
+      "values": {
+        "min_healthy_endpoints": 2,
+        "max_endpoint_latency_ms": 400.0,
+        "require_tls": true
+      },
+      "source_url": "https://www.gesetze-im-internet.de/bdsg_2018/__64.html",
+      "checked_on": "2026-12-11"
+    }
+  ]
+}
