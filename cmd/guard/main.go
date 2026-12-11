@@ -10,7 +10,7 @@ import (
 )
 
 func main() {
-	country := flag.String("country", "sg", "Country or control pack code (sg, default)")
+	country := flag.String("country", "sg", "Country or control pack code (sg, de, default)")
 	packs := flag.String("packs", "packs", "Path to packs directory")
 	cases := flag.String("eval", "testdata/eval_cases.json", "Path to benchmark eval cases JSON")
 	flag.Parse()

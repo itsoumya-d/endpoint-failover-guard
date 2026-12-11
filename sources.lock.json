@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-08",
+  "checked_on": "2026-12-11",
   "sources": [
     {
       "country": "sg",
@@ -10,6 +10,36 @@
       "country": "sg",
       "id": "pdpc-breach-notification",
       "source_url": "https://www.pdpc.gov.sg/organisations/e-services/report-your-organisations-data-breach"
+    },
+    {
+      "country": "de",
+      "id": "de-bdsg-38-dpo",
+      "source_url": "https://www.gesetze-im-internet.de/bdsg_2018/__38.html"
+    },
+    {
+      "country": "de",
+      "id": "de-bdsg-64-security",
+      "source_url": "https://www.gesetze-im-internet.de/bdsg_2018/__64.html"
+    },
+    {
+      "country": "de",
+      "id": "de-bdsg-65-breach",
+      "source_url": "https://www.gesetze-im-internet.de/bdsg_2018/__65.html"
+    },
+    {
+      "country": "de",
+      "id": "de-bdsg-75-retention",
+      "source_url": "https://www.gesetze-im-internet.de/bdsg_2018/__75.html"
+    },
+    {
+      "country": "de",
+      "id": "de-bdsg-78-transfer-adequacy",
+      "source_url": "https://www.gesetze-im-internet.de/bdsg_2018/__78.html"
+    },
+    {
+      "country": "de",
+      "id": "de-bdsg-79-transfer-safeguards",
+      "source_url": "https://www.gesetze-im-internet.de/bdsg_2018/__79.html"
     }
   ]
 }
