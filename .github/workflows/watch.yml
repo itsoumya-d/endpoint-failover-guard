@@ -18,7 +18,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Run source watch
-        run: python3 scripts/watch.py
+        run: python3 scripts/watch.py --json
       - name: Verify watch unit tests stay green
         run: python3 -m unittest discover -s tests -p "test_*.py" -v
       - name: Commit diff and open review issue if changed
