@@ -1,14 +1,120 @@
 {
   "pdpc-data-protection-obligations": {
     "url": "https://www.pdpc.gov.sg/data-protection-obligations",
-    "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "checked_on": "2026-12-10",
-    "preview": []
+    "hash": "5bbeaa092283e049aed2781668fb152630be5d26bf196a90b064f3c75b30d06d",
+    "checked_on": "2026-12-15",
+    "preview": [
+      "PDPC | Data Protection Obligations                              Skip to main content                              Home       Data Protection Obligations      Data Protection Obligations  Published on  03 Apr 2023    Share:     facebook        linkedin        whatsapp                 Share:     facebook        linkedin        whatsapp                  Close cookie message          Personal Data Protection Commission       About    Organisations    Individuals    Media & Events    Contact         Facebook        Instagram        LinkedIn        Youtube            Report Vulnerability      Privacy Statement    Terms and Conditions    Reach        \u00a9  2026  Personal Data Protection Commission  Last updated  03 Apr 2023          Back to top"
+    ]
   },
   "pdpc-breach-notification": {
     "url": "https://www.pdpc.gov.sg/organisations/e-services/report-your-organisations-data-breach",
-    "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "checked_on": "2026-12-10",
-    "preview": []
+    "hash": "64b97f3d6d4bcbd1fb0cb7871a4ef50ed4dda467a61c40132aedbfd4ba19f830",
+    "checked_on": "2026-12-15",
+    "preview": [
+      "PDPC | Report Your Organisation\u2019s Data Breach                                 Skip to main content                              Home       Organisations    e-Services       Appoint or Update a Data Protection Officer (DPO)    Search for DPOs in the DPO Registry    Report Your Organisation\u2019s Data Breach    How To Check Numbers Against Do Not Call (DNC) Registry       Report Your Organisation\u2019s Data Breach       Self-assessment For Organisations Experiencing Data Breaches    Before You Report A Data Breach         Report Your Organisation\u2019s Data Breach  This guide helps Data Protection Officers (DPOs) assess, manage and report data breaches under the Personal Data Protection Act (PDPA). It explains how to determine if a breach is notifiable, meet the three-day deadline, and report the breach using Personal Data Protection Commission\u2019s (PDPC) required process and the C.A.R.E. framework.  Published on  22 Apr 2026    Share:     facebook        linkedin        whatsapp               Scroll to:   Overview: Reporting a Data Breach in Singapore        Overview: Reporting a Data Breach in Singapore        Step 1: Assess Whether the Breach is Notifiable        Step 2: Notify the PDPC and Affected Individuals        Step 3: Beyond Reporting the Breach        Frequently Asked Questions              Self-Assessment for Organisations Experiencing Data Breaches  Use this tool to determine if the breach is notifiable    Access the tool here                            Submit a Data Breach Notification to PDPC  Use our e-service form to submit your notification.    Submit form                             clipboard-pen-line     Guide on Managing and Notifying Data Breaches Under the PDPA      Guidance on applying the C.A.R.E. Framework, including checklists and post-breach evaluation.     shield-half     Guide to Developing a Data Protection Management Programme      Framework for managing personal data and responding to incidents. Use it to build or refine your data breach response plan.         What happens if we miss the three-day deadline?    Expand section        How do we integrate breach response into business continuity planning?    Expand section         Share:     facebook        linkedin        whatsapp                     Close cookie message          Personal Data Protection Commission       About    Organisations    Individuals    Media & Events    Contact         Facebook        Instagram        LinkedIn        Youtube            Report Vulnerability      Privacy Statement    Terms and Conditions    Reach        \u00a9  2026  Personal Data Protection Commission  Last updated  22 Apr 2026          Back to top"
+    ]
+  },
+  "de-bdsg-38-dpo": {
+    "url": "https://www.gesetze-im-internet.de/bdsg_2018/__38.html",
+    "hash": "e568a1d4b2300c7a027b31e02f389325f783bcf7f3f5f75d621c37decb250f2f",
+    "checked_on": "2026-12-15",
+    "preview": [
+      "\u00a7 38 BDSG - Einzelnorm",
+      "zur\u00fcck",
+      "weiter",
+      "Nichtamtliches Inhaltsverzeichnis  Bundesdatenschutzgesetz (BDSG)  \u00a7 38 \u00a0 Datenschutzbeauftragte nicht\u00f6ffentlicher Stellen",
+      "(1) Erg\u00e4nzend zu Artikel 37 Absatz 1 Buchstabe b und c der Verordnung (EU) 2016/679 benennen der Verantwortliche und der Auftragsverarbeiter eine Datenschutzbeauftragte oder einen Datenschutzbeauftragten, soweit sie in der Regel mindestens 20 Personen st\u00e4ndig mit der automatisierten Verarbeitung personenbezogener Daten besch\u00e4ftigen. Nehmen der Verantwortliche oder der Auftragsverarbeiter Verarbeitungen vor, die einer Datenschutz-Folgenabsch\u00e4tzung nach Artikel 35 der Verordnung (EU) 2016/679 unterliegen, oder verarbeiten sie personenbezogene Daten gesch\u00e4ftsm\u00e4\u00dfig zum Zweck der \u00dcbermittlung, der anonymisierten \u00dcbermittlung oder f\u00fcr Zwecke der Markt- oder Meinungsforschung, haben sie unabh\u00e4ngig von der Anzahl der mit der Verarbeitung besch\u00e4ftigten Personen eine Datenschutzbeauftragte oder einen Datenschutzbeauftragten zu benennen.  (2) \u00a7 6 Absatz 4, 5 Satz 2 und Absatz 6 finden Anwendung, \u00a7 6 Absatz 4 jedoch nur, wenn die Benennung einer oder eines Datenschutzbeauftragten verpflichtend ist.",
+      "zum Seitenanfang",
+      "Impressum",
+      "Datenschutz",
+      "Barrierefreiheitserkl\u00e4rung",
+      "Feedback-Formular"
+    ]
+  },
+  "de-bdsg-64-security": {
+    "url": "https://www.gesetze-im-internet.de/bdsg_2018/__64.html",
+    "hash": "df730e13dd4799bd99db94f122743f7aafa0972d026a357eae23f3acab5b31a0",
+    "checked_on": "2026-12-15",
+    "preview": [
+      "\u00a7 64 BDSG - Einzelnorm",
+      "zur\u00fcck",
+      "weiter",
+      "Nichtamtliches Inhaltsverzeichnis  Bundesdatenschutzgesetz (BDSG)  \u00a7 64 \u00a0 Anforderungen an die Sicherheit der Datenverarbeitung",
+      "(1) Der Verantwortliche und der Auftragsverarbeiter haben unter Ber\u00fccksichtigung des Stands der Technik, der Implementierungskosten, der Art, des Umfangs, der Umst\u00e4nde und der Zwecke der Verarbeitung sowie der Eintrittswahrscheinlichkeit und der Schwere der mit der Verarbeitung verbundenen Gefahren f\u00fcr die Rechtsg\u00fcter der betroffenen Personen die erforderlichen technischen und organisatorischen Ma\u00dfnahmen zu treffen, um bei der Verarbeitung personenbezogener Daten ein dem Risiko angemessenes Schutzniveau zu gew\u00e4hrleisten, insbesondere im Hinblick auf die Verarbeitung besonderer Kategorien personenbezogener Daten. Der Verantwortliche hat hierbei die einschl\u00e4gigen Technischen Richtlinien und Empfehlungen des Bundesamtes f\u00fcr Sicherheit in der Informationstechnik zu ber\u00fccksichtigen.  (2) Die in Absatz 1 genannten Ma\u00dfnahmen k\u00f6nnen unter anderem die Pseudonymisierung und Verschl\u00fcsselung personenbezogener Daten umfassen, soweit solche Mittel in Anbetracht der Verarbeitungszwecke m\u00f6glich sind. Die Ma\u00dfnahmen nach Absatz 1 sollen dazu f\u00fchren, dass   1.   die Vertraulichkeit, Integrit\u00e4t, Verf\u00fcgbarkeit und Belastbarkeit der Systeme und Dienste im Zusammenhang mit der Verarbeitung auf Dauer sichergestellt werden und   2.   die Verf\u00fcgbarkeit der personenbezogenen Daten und der Zugang zu ihnen bei einem physischen oder technischen Zwischenfall rasch wiederhergestellt werden k\u00f6nnen.     (3) Im Fall einer automatisierten Verarbeitung haben der Verantwortliche und der Auftragsverarbeiter nach einer Risikobewertung Ma\u00dfnahmen zu ergreifen, die Folgendes bezwecken:   1.   Verwehrung des Zugangs zu Verarbeitungsanlagen, mit denen die Verarbeitung durchgef\u00fchrt wird, f\u00fcr Unbefugte (Zugangskontrolle),   2.   Verhinderung des unbefugten Lesens, Kopierens, Ver\u00e4nderns oder L\u00f6schens von Datentr\u00e4gern (Datentr\u00e4gerkontrolle),   3.   Verhinderung der unbefugten Eingabe von personenbezogenen Daten sowie der unbefugten Kenntnisnahme, Ver\u00e4nderung und L\u00f6schung von gespeicherten personenbezogenen Daten (Speicherkontrolle),   4.   Verhinderung der Nutzung automatisierter Verarbeitungssysteme mit Hilfe von Einrichtungen zur Daten\u00fcbertragung durch Unbefugte (Benutzerkontrolle),   5.   Gew\u00e4hrleistung, dass die zur Benutzung eines automatisierten Verarbeitungssystems Berechtigten ausschlie\u00dflich zu den von ihrer Zugangsberechtigung umfassten personenbezogenen Daten Zugang haben (Zugriffskontrolle),   6.   Gew\u00e4hrleistung, dass \u00fcberpr\u00fcft und festgestellt werden kann, an welche Stellen personenbezogene Daten mit Hilfe von Einrichtungen zur Daten\u00fcbertragung \u00fcbermittelt oder zur Verf\u00fcgung gestellt wurden oder werden k\u00f6nnen (\u00dcbertragungskontrolle),   7.   Gew\u00e4hrleistung, dass nachtr\u00e4glich \u00fcberpr\u00fcft und festgestellt werden kann, welche personenbezogenen Daten zu welcher Zeit und von wem in automatisierte Verarbeitungssysteme eingegeben oder ver\u00e4ndert worden sind (Eingabekontrolle),   8.   Gew\u00e4hrleistung, dass bei der \u00dcbermittlung personenbezogener Daten sowie beim Transport von Datentr\u00e4gern die Vertraulichkeit und Integrit\u00e4t der Daten gesch\u00fctzt werden (Transportkontrolle),   9.   Gew\u00e4hrleistung, dass eingesetzte Systeme im St\u00f6rungsfall wiederhergestellt werden k\u00f6nnen (Wiederherstellbarkeit),   10.   Gew\u00e4hrleistung, dass alle Funktionen des Systems zur Verf\u00fcgung stehen und auftretende Fehlfunktionen gemeldet werden (Zuverl\u00e4ssigkeit),   11.   Gew\u00e4hrleistung, dass gespeicherte personenbezogene Daten nicht durch Fehlfunktionen des Systems besch\u00e4digt werden k\u00f6nnen (Datenintegrit\u00e4t),   12.   Gew\u00e4hrleistung, dass personenbezogene Daten, die im Auftrag verarbeitet werden, nur entsprechend den Weisungen des Auftraggebers verarbeitet werden k\u00f6nnen (Auftragskontrolle),   13.   Gew\u00e4hrleistung, dass personenbezogene Daten gegen Zerst\u00f6rung oder Verlust gesch\u00fctzt sind (Verf\u00fcgbarkeitskontrolle),   14.   Gew\u00e4hrleistung, dass zu unterschiedlichen Zwecken erhobene personenbezogene Daten getrennt verarbeitet werden k\u00f6nnen (Trennbarkeit).   Ein Zweck nach Satz 1 Nummer 2 bis 5 kann insbesondere durch die Verwendung von dem Stand der Technik entsprechenden Verschl\u00fcsselungsverfahren erreicht werden.",
+      "zum Seitenanfang",
+      "Impressum",
+      "Datenschutz",
+      "Barrierefreiheitserkl\u00e4rung",
+      "Feedback-Formular"
+    ]
+  },
+  "de-bdsg-65-breach": {
+    "url": "https://www.gesetze-im-internet.de/bdsg_2018/__65.html",
+    "hash": "b38fabdbcbc6aa14768d389c24c28a2b3af10609319b85ff8be7e0cd5147e65b",
+    "checked_on": "2026-12-15",
+    "preview": [
+      "\u00a7 65 BDSG - Einzelnorm",
+      "zur\u00fcck",
+      "weiter",
+      "Nichtamtliches Inhaltsverzeichnis  Bundesdatenschutzgesetz (BDSG)  \u00a7 65 \u00a0 Meldung von Verletzungen des Schutzes personenbezogener Daten an die oder den Bundesbeauftragten",
+      "(1) Der Verantwortliche hat eine Verletzung des Schutzes personenbezogener Daten unverz\u00fcglich und m\u00f6glichst innerhalb von 72 Stunden, nachdem sie ihm bekannt geworden ist, der oder dem Bundesbeauftragten zu melden, es sei denn, dass die Verletzung voraussichtlich keine Gefahr f\u00fcr die Rechtsg\u00fcter nat\u00fcrlicher Personen mit sich gebracht hat. Erfolgt die Meldung an die Bundesbeauftragte oder den Bundesbeauftragten nicht innerhalb von 72 Stunden, so ist die Verz\u00f6gerung zu begr\u00fcnden.  (2) Ein Auftragsverarbeiter hat eine Verletzung des Schutzes personenbezogener Daten unverz\u00fcglich dem Verantwortlichen zu melden.  (3) Die Meldung nach Absatz 1 hat zumindest folgende Informationen zu enthalten:   1.   eine Beschreibung der Art der Verletzung des Schutzes personenbezogener Daten, die, soweit m\u00f6glich, Angaben zu den Kategorien und der ungef\u00e4hren Anzahl der betroffenen Personen, zu den betroffenen Kategorien personenbezogener Daten und zu der ungef\u00e4hren Anzahl der betroffenen personenbezogenen Datens\u00e4tze zu enthalten hat,   2.   den Namen und die Kontaktdaten der oder des Datenschutzbeauftragten oder einer sonstigen Person oder Stelle, die weitere Informationen erteilen kann,   3.   eine Beschreibung der wahrscheinlichen Folgen der Verletzung und   4.   eine Beschreibung der von dem Verantwortlichen ergriffenen oder vorgeschlagenen Ma\u00dfnahmen zur Behandlung der Verletzung und der getroffenen Ma\u00dfnahmen zur Abmilderung ihrer m\u00f6glichen nachteiligen Auswirkungen.     (4) Wenn die Informationen nach Absatz 3 nicht zusammen mit der Meldung \u00fcbermittelt werden k\u00f6nnen, hat der Verantwortliche sie unverz\u00fcglich nachzureichen, sobald sie ihm vorliegen.  (5) Der Verantwortliche hat Verletzungen des Schutzes personenbezogener Daten zu dokumentieren. Die Dokumentation hat alle mit den Vorf\u00e4llen zusammenh\u00e4ngenden Tatsachen, deren Auswirkungen und die ergriffenen Abhilfema\u00dfnahmen zu umfassen.  (6) Soweit von einer Verletzung des Schutzes personenbezogener Daten personenbezogene Daten betroffen sind, die von einem oder an einen Verantwortlichen in einem anderen Mitgliedstaat der Europ\u00e4ischen Union \u00fcbermittelt wurden, sind die in Absatz 3 genannten Informationen dem dortigen Verantwortlichen unverz\u00fcglich zu \u00fcbermitteln.  (7) \u00a7 42 Absatz 4 findet entsprechende Anwendung.  (8) Weitere Pflichten des Verantwortlichen zu Benachrichtigungen \u00fcber Verletzungen des Schutzes personenbezogener Daten bleiben unber\u00fchrt.",
+      "zum Seitenanfang",
+      "Impressum",
+      "Datenschutz",
+      "Barrierefreiheitserkl\u00e4rung",
+      "Feedback-Formular"
+    ]
+  },
+  "de-bdsg-75-retention": {
+    "url": "https://www.gesetze-im-internet.de/bdsg_2018/__75.html",
+    "hash": "ec3a4420c6d02a49555a08b850448abf5cd2c916dc8a528c45dc1b98c2f51855",
+    "checked_on": "2026-12-15",
+    "preview": [
+      "\u00a7 75 BDSG - Einzelnorm",
+      "zur\u00fcck",
+      "weiter",
+      "Nichtamtliches Inhaltsverzeichnis  Bundesdatenschutzgesetz (BDSG)  \u00a7 75 \u00a0 Berichtigung und L\u00f6schung personenbezogener Daten sowie Einschr\u00e4nkung der Verarbeitung",
+      "(1) Der Verantwortliche hat personenbezogene Daten zu berichtigen, wenn sie unrichtig sind.  (2) Der Verantwortliche hat personenbezogene Daten unverz\u00fcglich zu l\u00f6schen, wenn ihre Verarbeitung unzul\u00e4ssig ist, sie zur Erf\u00fcllung einer rechtlichen Verpflichtung gel\u00f6scht werden m\u00fcssen oder ihre Kenntnis f\u00fcr seine Aufgabenerf\u00fcllung nicht mehr erforderlich ist.  (3) \u00a7 58 Absatz 3 bis 5 ist entsprechend anzuwenden. Sind unrichtige personenbezogene Daten oder personenbezogene Daten unrechtm\u00e4\u00dfig \u00fcbermittelt worden, ist auch dies dem Empf\u00e4nger mitzuteilen.  (4) Unbeschadet in Rechtsvorschriften festgesetzter H\u00f6chstspeicher- oder L\u00f6schfristen hat der Verantwortliche f\u00fcr die L\u00f6schung von personenbezogenen Daten oder eine regelm\u00e4\u00dfige \u00dcberpr\u00fcfung der Notwendigkeit ihrer Speicherung angemessene Fristen vorzusehen und durch verfahrensrechtliche Vorkehrungen sicherzustellen, dass diese Fristen eingehalten werden.",
+      "zum Seitenanfang",
+      "Impressum",
+      "Datenschutz",
+      "Barrierefreiheitserkl\u00e4rung",
+      "Feedback-Formular"
+    ]
+  },
+  "de-bdsg-78-transfer-adequacy": {
+    "url": "https://www.gesetze-im-internet.de/bdsg_2018/__78.html",
+    "hash": "db34e530a6c457aa93b4d22eb6e3374de6c39494da69152e7383532f117bfc5f",
+    "checked_on": "2026-12-15",
+    "preview": [
+      "\u00a7 78 BDSG - Einzelnorm",
+      "zur\u00fcck",
+      "weiter",
+      "Nichtamtliches Inhaltsverzeichnis  Bundesdatenschutzgesetz (BDSG)  \u00a7 78 \u00a0 Allgemeine Voraussetzungen",
+      "(1) Die \u00dcbermittlung personenbezogener Daten an Stellen in Drittstaaten oder an internationale Organisationen ist bei Vorliegen der \u00fcbrigen f\u00fcr Daten\u00fcbermittlungen geltenden Voraussetzungen zul\u00e4ssig, wenn   1.   die Stelle oder internationale Organisation f\u00fcr die in \u00a7 45 genannten Zwecke zust\u00e4ndig ist und   2.   die Europ\u00e4ische Kommission gem\u00e4\u00df Artikel 36 Absatz 3 der Richtlinie (EU) 2016/680 einen Angemessenheitsbeschluss gefasst hat.     (2) Die \u00dcbermittlung personenbezogener Daten hat trotz des Vorliegens eines Angemessenheitsbeschlusses im Sinne des Absatzes 1 Nummer 2 und des zu ber\u00fccksichtigenden \u00f6ffentlichen Interesses an der Daten\u00fcbermittlung zu unterbleiben, wenn im Einzelfall ein datenschutzrechtlich angemessener und die elementaren Menschenrechte wahrender Umgang mit den Daten beim Empf\u00e4nger nicht hinreichend gesichert ist oder sonst \u00fcberwiegende schutzw\u00fcrdige Interessen einer betroffenen Person entgegenstehen. Bei seiner Beurteilung hat der Verantwortliche ma\u00dfgeblich zu ber\u00fccksichtigen, ob der Empf\u00e4nger im Einzelfall einen angemessenen Schutz der \u00fcbermittelten Daten garantiert.  (3) Wenn personenbezogene Daten, die aus einem anderen Mitgliedstaat der Europ\u00e4ischen Union \u00fcbermittelt oder zur Verf\u00fcgung gestellt wurden, nach Absatz 1 \u00fcbermittelt werden sollen, muss diese \u00dcbermittlung zuvor von der zust\u00e4ndigen Stelle des anderen Mitgliedstaats genehmigt werden. \u00dcbermittlungen ohne vorherige Genehmigung sind nur dann zul\u00e4ssig, wenn die \u00dcbermittlung erforderlich ist, um eine unmittelbare und ernsthafte Gefahr f\u00fcr die \u00f6ffentliche Sicherheit eines Staates oder f\u00fcr die wesentlichen Interessen eines Mitgliedstaats abzuwehren, und die vorherige Genehmigung nicht rechtzeitig eingeholt werden kann. Im Fall des Satzes 2 ist die Stelle des anderen Mitgliedstaats, die f\u00fcr die Erteilung der Genehmigung zust\u00e4ndig gewesen w\u00e4re, unverz\u00fcglich \u00fcber die \u00dcbermittlung zu unterrichten.  (4) Der Verantwortliche, der Daten nach Absatz 1 \u00fcbermittelt, hat durch geeignete Ma\u00dfnahmen sicherzustellen, dass der Empf\u00e4nger die \u00fcbermittelten Daten nur dann an andere Drittstaaten oder andere internationale Organisationen weiter\u00fcbermittelt, wenn der Verantwortliche diese \u00dcbermittlung zuvor genehmigt hat. Bei der Entscheidung \u00fcber die Erteilung der Genehmigung hat der Verantwortliche alle ma\u00dfgeblichen Faktoren zu ber\u00fccksichtigen, insbesondere die Schwere der Straftat, den Zweck der urspr\u00fcnglichen \u00dcbermittlung und das in dem Drittstaat oder der internationalen Organisation, an das oder an die die Daten weiter\u00fcbermittelt werden sollen, bestehende Schutzniveau f\u00fcr personenbezogene Daten. Eine Genehmigung darf nur dann erfolgen, wenn auch eine direkte \u00dcbermittlung an den anderen Drittstaat oder die andere internationale Organisation zul\u00e4ssig w\u00e4re. Die Zust\u00e4ndigkeit f\u00fcr die Erteilung der Genehmigung kann auch abweichend geregelt werden.",
+      "zum Seitenanfang",
+      "Impressum",
+      "Datenschutz",
+      "Barrierefreiheitserkl\u00e4rung",
+      "Feedback-Formular"
+    ]
+  },
+  "de-bdsg-79-transfer-safeguards": {
+    "url": "https://www.gesetze-im-internet.de/bdsg_2018/__79.html",
+    "hash": "f79c762b6f3dbb3fe591370b4b43bcdf8358c79bab6bc42b2e3ee04023eae802",
+    "checked_on": "2026-12-15",
+    "preview": [
+      "\u00a7 79 BDSG - Einzelnorm",
+      "zur\u00fcck",
+      "weiter",
+      "Nichtamtliches Inhaltsverzeichnis  Bundesdatenschutzgesetz (BDSG)  \u00a7 79 \u00a0 Daten\u00fcbermittlung bei geeigneten Garantien",
+      "(1) Liegt entgegen \u00a7 78 Absatz 1 Nummer 2 kein Beschluss nach Artikel 36 Absatz 3 der Richtlinie (EU)  2016/680  vor, ist eine \u00dcbermittlung bei Vorliegen der \u00fcbrigen Voraussetzungen des \u00a7 78 auch dann zul\u00e4ssig, wenn   1.   in einem rechtsverbindlichen Instrument geeignete Garantien f\u00fcr den Schutz personenbezogener Daten vorgesehen sind oder   2.   der Verantwortliche nach Beurteilung aller Umst\u00e4nde, die bei der \u00dcbermittlung eine Rolle spielen, zu der Auffassung gelangt ist, dass geeignete Garantien f\u00fcr den Schutz personenbezogener Daten bestehen.     (2) Der Verantwortliche hat \u00dcbermittlungen nach Absatz 1 Nummer 2 zu dokumentieren. Die Dokumentation hat den Zeitpunkt der \u00dcbermittlung, die Identit\u00e4t des Empf\u00e4ngers, den Grund der \u00dcbermittlung und die \u00fcbermittelten personenbezogenen Daten zu enthalten. Sie ist der oder dem Bundesbeauftragten auf Anforderung zur Verf\u00fcgung zu stellen.  (3) Der Verantwortliche hat die Bundesbeauftragte oder den Bundesbeauftragten zumindest j\u00e4hrlich \u00fcber \u00dcbermittlungen zu unterrichten, die aufgrund einer Beurteilung nach Absatz 1 Nummer 2 erfolgt sind. In der Unterrichtung kann er die Empf\u00e4nger und die \u00dcbermittlungszwecke angemessen kategorisieren.      Fu\u00dfnote     (+++ \u00a7 79 Abs. 2: zur Anwendung vgl. \u00a7 80 Abs. 3 u. \u00a7 81 Abs. 3 +++)  (+++ \u00a7 79 Abs. 3: zur Anwendung vgl. \u00a7 81 Abs. 3 +++)",
+      "zum Seitenanfang",
+      "Impressum",
+      "Datenschutz",
+      "Barrierefreiheitserkl\u00e4rung",
+      "Feedback-Formular"
+    ]
   }
 }
