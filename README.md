@@ -41,8 +41,9 @@ Not legal or tax advice - check the official source.
 
 ## How It Stays Current
 
-- `sources.lock.json` pins every official `source_url` (`sg` checked `2026-12-08`, `de` checked `2026-12-11`).
-- `.github/workflows/watch.yml` runs `python3 scripts/watch.py` daily at `06:00 UTC` (and via `workflow_dispatch`), always exiting `0` if an upstream page is unavailable and opening a `Source changed:` issue whenever normalized page hashes differ so a human approves rule-pack edits.
+- **What is watched**: `sources.lock.json` pins every official `source_url` (`sg`: PDPC obligations and data-breach guidance; `de`: BDSG §§ 38, 64, 65, 75, 78, 79).
+- **When it runs**: `.github/workflows/watch.yml` runs `python3 scripts/watch.py` daily at `06:00 UTC` (and via `workflow_dispatch`), always exiting `0` and logging unreachable pages to `GITHUB_STEP_SUMMARY` so scheduled runs never fail red.
+- **Human-approved rule changes & runtime freshness**: Whenever normalized page hashes change, `watch.py` records `watch/<country>/<YYYY-MM-DD>.json`, updates `watch/latest.json` (`country`, `changed_on`), and opens a `Source changed:` issue — a human approves every edit to `packs/`. At runtime, `go run ./cmd/guard --country sg --tz Asia/Singapore` (`ResolveSettings` defaulting to system timezone) reads `watch/latest.json` for that country and emits a staleness warning if `rules_as_of` trails `changed_on` (`0/6` runtime staleness checks before -> `6/6` Go/Python watch & freshness tests passing).
 
 ## Stack, Dependencies & Limits
 
