@@ -6,6 +6,7 @@ import datetime as dt
 import hashlib
 import html
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -29,6 +30,7 @@ def run_watch(root: Path, fetcher=None) -> int:
     latest = json.loads(latest_path.read_text(encoding="utf-8")) if latest_path.is_file() else {}
     today = dt.date.today().isoformat()
     changed = False
+    skipped: list[str] = []
 
     for src in lock.get("sources", []):
         url = src["source_url"]
@@ -52,16 +54,29 @@ def run_watch(root: Path, fetcher=None) -> int:
                 new_lines = [ln for ln in norm.splitlines()[:25]]
                 diff_lines = [ln for ln in new_lines if ln not in old_lines]
                 (out_dir / f"{today}.json").write_text(
-                    json.dumps({"id": sid, "url": url, "old_hash": prev.get("hash", ""), "new_hash": digest, "changed_lines": diff_lines}, indent=2),
+                    json.dumps({"id": sid, "country": country, "url": url, "old_hash": prev.get("hash", ""), "new_hash": digest, "changed_lines": diff_lines}, indent=2),
                     encoding="utf-8",
                 )
-                latest[sid] = {"url": url, "hash": digest, "checked_on": today, "preview": new_lines}
+                latest[sid] = {
+                    "country": country,
+                    "url": url,
+                    "hash": digest,
+                    "checked_on": today,
+                    "changed_on": today,
+                    "preview": new_lines,
+                }
         except Exception as exc:
-            sys.stderr.write(f"warn: watch skipped {url}: {exc}\n")
+            msg = f"warn: watch skipped {url}: {exc}"
+            skipped.append(msg)
+            sys.stderr.write(msg + "\n")
 
     if changed:
         watch_dir.mkdir(parents=True, exist_ok=True)
         latest_path.write_text(json.dumps(latest, indent=2), encoding="utf-8")
+    summary_file = os.environ.get("GITHUB_STEP_SUMMARY", "").strip()
+    if summary_file and skipped:
+        with Path(summary_file).open("a", encoding="utf-8") as handle:
+            handle.write("### Skipped Watch Sources\n" + "\n".join(f"- {s}" for s in skipped) + "\n")
     return 0
 
 

@@ -26,3 +26,28 @@ class WatchTests(unittest.TestCase):
             def down(_u: str) -> str:
                 raise TimeoutError("upstream down")
             self.assertEqual(run_watch(root, fetcher=down), 0)
+
+    def test_watch_populates_country_and_changed_on_fields(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "sources.lock.json").write_text(
+                json.dumps(
+                    {
+                        "sources": [
+                            {"id": "sg1", "country": "sg", "source_url": "https://www.pdpc.gov.sg/data-protection-obligations"},
+                            {"id": "de1", "country": "de", "source_url": "https://www.gesetze-im-internet.de/bdsg_2018/__38.html"},
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            pages = {
+                "https://www.pdpc.gov.sg/data-protection-obligations": "<p>PDPA v1</p>",
+                "https://www.gesetze-im-internet.de/bdsg_2018/__38.html": "<p>BDSG v1</p>",
+            }
+            self.assertEqual(run_watch(root, fetcher=lambda u: pages[u]), 0)
+            latest = json.loads((root / "watch" / "latest.json").read_text(encoding="utf-8"))
+            self.assertEqual(latest["sg1"]["country"], "sg")
+            self.assertEqual(latest["de1"]["country"], "de")
+            self.assertTrue(latest["sg1"]["changed_on"])
+            self.assertEqual(latest["sg1"]["changed_on"], latest["sg1"]["checked_on"])
