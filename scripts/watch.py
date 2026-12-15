@@ -81,4 +81,15 @@ def run_watch(root: Path, fetcher=None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(run_watch(Path(__file__).resolve().parent.parent))
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Daily official source watch runner")
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent, help="Repository root")
+    parser.add_argument("--json", action="store_true", help="Print structured run summary as JSON")
+    args = parser.parse_args()
+    rc = run_watch(args.root)
+    if args.json:
+        latest_file = args.root / "watch" / "latest.json"
+        count = len(json.loads(latest_file.read_text(encoding="utf-8"))) if latest_file.is_file() else 0
+        print(json.dumps({"exit_code": rc, "tracked_sources": count}))
+    raise SystemExit(rc)

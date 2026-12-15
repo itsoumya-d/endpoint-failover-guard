@@ -51,3 +51,20 @@ class WatchTests(unittest.TestCase):
             self.assertEqual(latest["de1"]["country"], "de")
             self.assertTrue(latest["sg1"]["changed_on"])
             self.assertEqual(latest["sg1"]["changed_on"], latest["sg1"]["checked_on"])
+
+    def test_watch_cli_json_flag_exits_zero(self) -> None:
+        import subprocess
+        import sys
+
+        root = Path(__file__).resolve().parent.parent
+        with tempfile.TemporaryDirectory() as tmp:
+            proc = subprocess.run(
+                [sys.executable, str(root / "scripts" / "watch.py"), "--root", tmp, "--json"],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0)
+            payload = json.loads(proc.stdout)
+            self.assertEqual(payload["exit_code"], 0)
+            self.assertEqual(payload["tracked_sources"], 0)
