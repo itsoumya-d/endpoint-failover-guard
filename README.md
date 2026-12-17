@@ -13,6 +13,17 @@ Evaluated against `testdata/eval_cases.json`, `testdata/sg_obligations_eval.json
 - **Guarded evaluator (`eval_cases.json`)**: `12 / 12` controls matched (`100.0%`)
 - **Singapore PDPA obligations (`go run ./cmd/guard --country sg --eval testdata/sg_obligations_eval.json`)**: `5 / 10` before -> **`10 / 10`** after (`1.348 ms` across `1,000` in-memory evaluations)
 - **Germany BDSG obligations (`go run ./cmd/guard --country de --eval testdata/de_obligations_eval.json`)**: `4 / 10` before -> **`10 / 10`** after (`1.694 ms` across `1,000` in-memory evaluations; `12 / 12` Go tests + `1 / 1` watch test passing)
+- **Cross-cutting design review gate (`go run ./cmd/guard --country sg --design-review testdata/design_review_eval.json`)**: `1 / 6` primary-only baseline -> **`6 / 6`** controls matched after (`1.978 ms` across `1,000` reviews; `22 / 22` Go tests passing)
+
+## Cross-Cutting Design Review Gate
+
+`guard.EvaluateDesignReview(pack, spec, ledgerPath)` validates service design specs before launch across security (threat model, `<=90d` secret rotation, inline credential detection), operational integrity (`<=400ms` p99 SLO, HTTPS runbook + rollback plan, idempotency guarantee, endpoint failover quorum), architectural clarity (HTTPS ADR, bounded downstream blast radius), generative AI human oversight (assigned reviewer, pinned eval dataset, fail-closed deterministic fallback), and country regulatory compliance (`EvaluateWithPack`).
+
+```bash
+go run ./cmd/guard --country sg --design-review testdata/design_review_eval.json
+```
+
+Limits: checks structured release metadata and endpoint probes statically rather than verifying external KMS rotations or live traffic tracing.
 
 ## Quick Start
 

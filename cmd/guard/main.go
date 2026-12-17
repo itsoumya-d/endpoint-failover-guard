@@ -16,6 +16,7 @@ func main() {
 	cases := flag.String("eval", "testdata/eval_cases.json", "Path to benchmark eval cases JSON")
 	tz := flag.String("tz", "", "IANA timezone name (defaults to TZ env or system timezone)")
 	watchPath := flag.String("watch", "watch/latest.json", "Path to watch/latest.json freshness index")
+	designReview := flag.String("design-review", "", "Path to design review eval cases JSON")
 	flag.Parse()
 
 	settings, err := guard.ResolveSettings(*country, *tz)
@@ -51,6 +52,14 @@ func main() {
 		os.Exit(1)
 	}
 	out := map[string]any{"benchmark": bench, "freshness": freshness, "sample_report": rep}
+	if *designReview != "" {
+		drEval, err := guard.RunDesignReviewEvalForCountry(settings.Country, *packs, *designReview)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "error: %v\n", err)
+			os.Exit(1)
+		}
+		out["design_review_eval"] = drEval
+	}
 	enc := json.NewEncoder(os.Stdout)
 	enc.SetIndent("", "  ")
 	_ = enc.Encode(out)
